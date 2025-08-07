@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Horas UTC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f3;
+      padding: 40px;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      margin-bottom: 30px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 600px;
+    }
+    input, select, button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    #resultado, #resultado2 {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #006400;
+    }
+    hr {
+      margin: 40px 0;
+      border: none;
+      border-top: 2px dashed #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Conversor entre cualquier UTC -->
+  <div class="container">
+    <h1>Conversor entre zonas horarias UTC</h1>
+    
+    <label for="hora2">Hora de origen:</label>
+    <input type="time" id="hora2" required>
+
+    <br>
+
+    <label for="origen">UTC origen:</label>
+    <select id="origen">
+      <script>
+        for (let i = -12; i <= 14; i++) {
+          const offset = i >= 0 ? `+${i}` : i;
+          const selected = i === 0 ? 'selected' : '';
+          document.write(`<option value="${i}" ${selected}>UTC${offset}</option>`);
+        }
+      </script>
+    </select>
+
+        <label for="origen">UTC origen:</label>
+    <select id="origen">
+      <script>
+        for (let i = -12; i <= 14; i++) {
+          const offset = i >= 0 ? `+${i}` : i;
+          const selected = i === 0 ? 'selected' : '';
+          document.write(`<option value="${i}" ${selected}>UTC${offset}</option>`);
+        }
+      </script>
+    </select>
+
+
+    <br>
+
+    <button onclick="convertirUTCaUTC()">Convertir</button>
+
+    <div id="resultado2"></div>
+  </div>
+
+  <hr>
+
+  <!-- Conversor desde UTC-5 -->
+  <div class="container">
+    <h1>Conversor desde UTC-5</h1>
+    
+    <label for="hora">Hora en UTC-5:</label>
+    <input type="time" id="hora" required>
+
+    <br>
+
+    <label for="zona">Convertir a:</label>
+    <select id="zona">
+      <!-- UTC options -->
+      <script>
+        for (let i = -12; i <= 14; i++) {
+          const offset = i >= 0 ? `+${i}` : i;
+          const selected = i === -5 ? 'selected' : '';
+          document.write(`<option value="${i}" ${selected}>UTC${offset}</option>`);
+        }
+      </script>
+    </select>
+
+    <br>
+
+    <button onclick="convertirDesdeUTC5()">Convertir</button>
+
+    <div id="resultado"></div>
+  </div>
+
+
+  <script>
+    function convertirDesdeUTC5() {
+      const horaInput = document.getElementById("hora").value;
+      const zonaDestino = parseInt(document.getElementById("zona").value);
+      const resultado = document.getElementById("resultado");
+
+      if (!horaInput) {
+        resultado.textContent = "Por favor, ingresa una hora válida.";
+        return;
+      }
+
+      const [hora, minuto] = horaInput.split(":").map(Number);
+      const diferencia = zonaDestino - (-5);
+      let nuevaHora = hora + diferencia;
+      let dia = "";
+
+      if (nuevaHora >= 24) {
+        nuevaHora -= 24;
+        dia = " (día siguiente)";
+      } else if (nuevaHora < 0) {
+        nuevaHora += 24;
+        dia = " (día anterior)";
+      }
+
+      resultado.textContent = `Hora en UTC${zonaDestino >= 0 ? "+" : ""}${zonaDestino}: ${nuevaHora.toString().padStart(2, "0")}:${minuto.toString().padStart(2, "0")}${dia}`;
+    }
+
+    function convertirUTCaUTC() {
+      const horaInput = document.getElementById("hora2").value;
+      const origen = parseInt(document.getElementById("origen").value);
+      const destino = parseInt(document.getElementById("destino").value);
+      const resultado2 = document.getElementById("resultado2");
+
+      if (!horaInput) {
+        resultado2.textContent = "Por favor, ingresa una hora válida.";
+        return;
+      }
+
+      const [hora, minuto] = horaInput.split(":").map(Number);
+      const diferencia = destino - origen;
+      let nuevaHora = hora + diferencia;
+      let dia = "";
+
+      if (nuevaHora >= 24) {
+        nuevaHora -= 24;
+        dia = " (día siguiente)";
+      } else if (nuevaHora < 0) {
+        nuevaHora += 24;
+        dia = " (día anterior)";
+      }
+
+      resultado2.textContent = `Hora en UTC${destino >= 0 ? "+" : ""}${destino}: ${nuevaHora.toString().padStart(2, "0")}:${minuto.toString().padStart(2, "0")}${dia}`;
+    }
+  </script>
+
+</body>
+</html>
